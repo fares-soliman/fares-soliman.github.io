@@ -1,0 +1,614 @@
+/* ==========================================================================
+   Fonts
+   ========================================================================== */
+
+@font-face {
+  font-family: "Copernicus";
+  src: url("../assets/fonts/copernicus-trial-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tiempos Text";
+  src: url("../assets/fonts/tiempos-text-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-italic-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2070, U+2074-207E, U+2080-208E, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-italic-latin-ext.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Metric-matched fallbacks so text doesn't jump while the web fonts load */
+@font-face {
+  font-family: "Copernicus Fallback";
+  src: local("Arial");
+  ascent-override: 90.02%;
+  descent-override: 38.58%;
+  line-gap-override: 0%;
+  size-adjust: 116.64%;
+}
+
+@font-face {
+  font-family: "Tiempos Text Fallback";
+  src: local("Arial");
+  ascent-override: 100.46%;
+  descent-override: 23.67%;
+  line-gap-override: 0%;
+  size-adjust: 105.61%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 89.79%;
+  descent-override: 22.36%;
+  line-gap-override: 0%;
+  size-adjust: 107.89%;
+}
+
+/* ==========================================================================
+   Design tokens
+   Every size and gap on the page comes from here: change a token, and
+   everything that shares it moves together.
+   ========================================================================== */
+
+:root {
+  /* Colour */
+  --bg: rgb(250, 249, 245);
+  --ink: #000;
+  --link-hover: #08f;
+  --tag-bg: rgb(255, 207, 166);
+  --accent: rgb(255, 207, 166); /* @AMD highlight */
+
+  /* Type */
+  --font-display: "Copernicus", "Copernicus Fallback", serif;
+  --font-serif: "Tiempos Text", "Tiempos Text Fallback", serif;
+  --font-sans: "Inter", "Inter Fallback", sans-serif;
+
+  --text-hero: 2rem;      /* 32px  "Hi, I'm Fares" */
+  --text-section: 1.5625rem; /* 25px  section titles */
+  --text-lead: 1.125rem;  /* 18px  intro, job + project titles */
+  --text-body: 0.875rem;  /* 14px  experience bullets */
+  --text-small: 0.8125rem; /* 13px project bullets */
+  --text-tag: 0.75rem;    /* 12px  tags */
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+
+  /* Layout */
+  --measure: 592px;                          /* the skinny content column */
+  --page-gutter: clamp(1.5rem, 6vw, 3.5rem); /* left/right page margin */
+  --logo-size: 40px;                         /* company logo tiles */
+  --media-width: 31%;                        /* project thumbnail column */
+  --thumb-ar: 0.875;                         /* thumbnail shape, 7:8 */
+  --radius: 6px;
+  --bullet-indent: 2ch;                      /* bullet text, after the dot */
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+.link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.link:hover {
+  color: var(--link-hover);
+}
+
+/* "@AMD" in the intro: a highlighter stroke that fills in on hover */
+.highlight {
+  color: inherit;
+  text-decoration: none;
+  padding: 0 0.15em;
+  margin: 0 -0.15em;
+  border-radius: 0.2em;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 90%;
+  background-size: 100% 0.5em;
+  transition: background-size 0.25s ease;
+}
+
+.highlight:hover,
+.highlight:focus-visible {
+  background-size: 100% 100%;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+.page {
+  width: 100%;
+  max-width: calc(var(--measure) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  /* No top padding: the intro below fills the first screen on its own */
+  padding: 0 var(--page-gutter) var(--space-8);
+}
+
+.section {
+  padding-block: var(--space-7);
+}
+
+.section-title {
+  margin-bottom: var(--space-5);
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.stack--loose {
+  gap: var(--space-8);
+}
+
+/* Bulleted lists.
+   The bullet sits on the same left edge as the title above it, and the
+   bullet text is indented after it. */
+.bullets {
+  list-style: none;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: var(--bullet-indent);
+}
+
+.bullets li::before {
+  content: "•";
+  position: absolute;
+  /* The "•" glyph has ~0.08em of empty space on its left; pull it back so the
+     visible dot (not just its box) lines up with the title's first letter. */
+  left: -0.08em;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+
+/* The intro is exactly one screen tall, so the next section always starts
+   below the fold. (100vh uses the full screen height on phones too, so
+   nothing peeks in when the browser toolbar hides.)
+   Layout: [spacer] [name + video + text] ["Scroll down"], centred together.
+   The spacer is exactly as tall as the "Scroll down" area, so the main block
+   lands in the exact middle of the screen. If a screen is too short to fit
+   it all, the intro grows instead of clipping. */
+.hero {
+  --arrow-height: 20px;
+  --hint-height: calc(var(--space-7) + 1.2 * var(--text-lead) + var(--space-2) + var(--arrow-height)); /* gap + text + gap + arrow */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.hero::before {
+  content: "";
+  flex: none;
+  height: var(--hint-height);
+}
+
+.hero-main {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 1.2;
+}
+
+.hero-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.hero-text {
+  font-size: var(--text-lead);
+  line-height: 1.2;
+}
+
+.scroll-hint {
+  flex: none;
+  height: var(--hint-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-7);
+  font-size: var(--text-lead);
+  line-height: 1.2;
+  /* fades in shortly after the page opens */
+  animation: hint-in 0.9s ease-out 0.6s both;
+}
+
+.scroll-arrow {
+  width: 14px;
+  height: var(--arrow-height);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* For people who ask their system for less motion: fade only, no sliding */
+@keyframes hint-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint {
+    animation-name: hint-fade;
+  }
+
+  .highlight {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Experience
+   Grid: [logo] [title ............ date]
+                [bullets ...............]
+   ========================================================================== */
+
+.job {
+  display: grid;
+  grid-template-columns: var(--logo-size) minmax(0, 1fr) auto;
+  column-gap: var(--space-4);
+  row-gap: var(--space-2);
+  align-items: center;
+}
+
+.job-title,
+.job-date {
+  font-size: var(--text-lead);
+  line-height: 1.2;
+}
+
+.job-date {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.job-bullets {
+  grid-column: 2 / -1;
+  max-width: 34rem;
+  font-size: var(--text-body);
+}
+
+/* Company logo tiles: every mark sits centred in the same rounded square */
+.logo {
+  display: grid;
+  place-items: center;
+  width: var(--logo-size);
+  aspect-ratio: 1;
+  border-radius: var(--radius); /* same corners as the project thumbnails */
+  overflow: hidden;
+  background: var(--logo-bg, #fff);
+}
+
+.logo img {
+  width: var(--mark-size, 60%);
+  height: var(--mark-size, 60%);
+  object-fit: contain;
+}
+
+.logo--amd {
+  --logo-bg: #000;
+  --mark-size: 50%;
+}
+
+.logo--huawei {
+  --logo-bg: #fff;
+  --mark-size: 70%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.logo--hearmecheer {
+  --logo-bg: #262626;
+  --mark-size: 100%;
+}
+
+/* ==========================================================================
+   Projects
+   Grid: [media] [title / bullets / tags]
+   ========================================================================== */
+
+.project {
+  display: grid;
+  grid-template-columns: var(--media-width) minmax(0, 1fr);
+  column-gap: var(--space-5);
+  align-items: center;
+}
+
+/* The media is a link to the project (same as its title). It is skipped by
+   keyboard and screen readers, since the title link right next to it already
+   covers it. */
+.project-media {
+  display: block;
+  aspect-ratio: var(--thumb-ar);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* The media element: a video, an image, or a .media-frame around a video */
+.project-media > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* .media-frame: crops a recording's baked-in black bars. The video inside is
+   1080/1040 taller than the frame and centred, so the 20 bar rows at the top
+   and bottom fall outside it. --focus picks which part of a wide video the
+   thumbnail shows (0% = left, 50% = centre, 100% = right). */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.media-frame > video {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  translate: 0 -50%;
+  width: 100%;
+  height: calc(100% * 1080 / 1040);
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--focus, 50%) 50%;
+}
+
+/* Hover to enlarge (desktop, mouse only): the thumbnail grows to its media's
+   full, uncropped shape, floating over the text, which doesn't move.
+   --media-ar is set per thumbnail in the HTML. Wide media keep their height
+   and widen to the right; taller-than-thumbnail media keep their width and
+   grow taller (centred vertically). */
+@media (hover: hover) and (min-width: 641px) {
+  .project-media {
+    position: relative;
+    overflow: visible;
+  }
+
+  .project-media > * {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    translate: 0 -50%;
+    max-width: none; /* lift the base img/video cap so it can widen */
+    border-radius: var(--radius);
+    transition: width 0.35s ease, height 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .project-media:hover > * {
+    z-index: 2;
+    width: calc(100% * max(1, var(--media-ar) / var(--thumb-ar)));
+    height: calc(100% * max(1, var(--thumb-ar) / (var(--media-ar))));
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+  }
+}
+
+@media (hover: hover) and (min-width: 641px) and (prefers-reduced-motion: reduce) {
+  .project-media > * {
+    transition: none;
+  }
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.project-title {
+  font-size: var(--text-lead);
+  line-height: 1.2;
+}
+
+.project-title a {
+  color: var(--ink);
+  text-decoration: none;
+  text-underline-offset: 0.15em;
+}
+
+.project-title a:hover {
+  text-decoration: underline;
+}
+
+.project-info .bullets {
+  font-size: var(--text-small);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.tags li {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  background: var(--tag-bg);
+  font-family: var(--font-sans);
+  font-size: var(--text-tag);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Contact
+   ========================================================================== */
+
+.contact-links {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
+
+@media (max-width: 640px) {
+  :root {
+    --text-lead: 1rem;
+    --logo-size: 36px;
+  }
+
+  .job {
+    column-gap: var(--space-3);
+  }
+
+  .job-date {
+    font-size: var(--text-body);
+  }
+
+  /* Projects stack: full-width media on top, then title, bullets and tags.
+     Each video/GIF keeps its own shape (from its width/height attributes in
+     the HTML), so nothing is cropped: the videos are 16:9, the demos clip is
+     512x296, and QueueItUp's frame is 1920/1040 (16:9 minus its black bars). */
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-4);
+  }
+
+  .project-media {
+    aspect-ratio: auto;
+  }
+
+  .project-media > * {
+    height: auto;
+  }
+
+  .media-frame {
+    aspect-ratio: var(--media-ar);
+  }
+
+  /* On phones the videos are full width, so a stray tap while scrolling would
+     open the project: make taps pass straight through them. The project title
+     is still a link. */
+  .project-media {
+    pointer-events: none;
+  }
+
+  .contact-links {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
