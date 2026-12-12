@@ -489,6 +489,10 @@ video {
     left: 0;
     translate: 0 -50%;
     max-width: none; /* lift the base img/video cap so it can widen */
+    /* Always above the text, not just while hovered: otherwise, on hover-off,
+       the text pops in front of the video while it is still shrinking back.
+       At rest the thumbnail and text never overlap, so this is harmless. */
+    z-index: 1;
     border-radius: var(--radius);
     transition: width 0.35s ease, height 0.35s ease, box-shadow 0.35s ease;
   }
